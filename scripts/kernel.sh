@@ -11,7 +11,7 @@ function kernel_script() {
 	#   Storage     : 1x NVMe + 3x SATA SSD
 	#
 	# System:
-	#   - OpenRC, seatd (no elogind), NetworkManager, PipeWire
+	#   - OpenRC, seatd (no elogind), PipeWire
 	#   - SELinux, targeted policy
 	#   - DWL (wlroots) + XWayland, gaming via Steam/Proton
 	#   - Kernel version: 6.18.* (gentoo-sources)
@@ -73,8 +73,8 @@ function kernel_script() {
 	# ugrd (ugrd.fs.resume module, already in your ugrd config) opens
 	# cryptswap first, then echoes this device into /sys/power/resume.
 	# rootdelay=5 instead of 3: the ESP with the GPG keys is on a USB stick
-	# and slow sticks can miss the ugrd mount_timeout otherwise.
-	cmdline="root=UUID=${root_uuid} rootfstype=btrfs rootflags=subvol=activeroot rootdelay=5 initrd=\\\\EFI\\\\BOOT\\\\ugrd.cpio rw loglevel=3 amd_iommu=on iommu=pt vfio-pci.ids=1002:1681,1002:1640 resume=UUID=${swap_uuid}"
+	# and slow sticks can miss the ugrd mount_timeout otherwise.																									 vfio-pci.ids=1002:13c0,1002:1640
+	cmdline="root=UUID=${root_uuid} rootfstype=btrfs rootflags=subvol=activeroot rootdelay=5 initrd=\\\\EFI\\\\BOOT\\\\ugrd.cpio rw loglevel=3 amd_iommu=on iommu=pt vfio-pci.ids=1002:13c0,1002:1640 resume=UUID=${swap_uuid}"
 
 	try ./scripts/config --enable CONFIG_CMDLINE_BOOL
 	try ./scripts/config --set-str CONFIG_CMDLINE "$cmdline"
@@ -179,7 +179,7 @@ function kernel_script() {
 	try ./scripts/config --enable CONFIG_EFI_STUB || die "module do not exit CONFIG_EFI_STUB"
 	try ./scripts/config --enable CONFIG_PROC_FS || die "module do not exit CONFIG_PROC_FS"
 
-		# =============================================================================
+	# =============================================================================
 	# 10. Framebuffer / DRM / GPU drivers
 	# =============================================================================
 	# Host display: RTX 3090 via nouveau (no proprietary NVIDIA driver).
@@ -618,24 +618,18 @@ function kernel_script() {
 	try ./scripts/config --enable CONFIG_NUMA_BALANCING_DEFAULT_ENABLED || die "module do not exit CONFIG_NUMA_BALANCING_DEFAULT_ENABLED"
 
 	# =============================================================================
-	# 31. Block Devices (loop, NBD for VM disk images)
-	# =============================================================================
-	try ./scripts/config --enable CONFIG_BLK_DEV_LOOP || die "module do not exit CONFIG_BLK_DEV_LOOP"
-	try ./scripts/config --enable CONFIG_BLK_DEV_NBD || die "module do not exit CONFIG_BLK_DEV_NBD"
-
-	# =============================================================================
-	# 32. IO Schedulers (VM performance)
+	# 31. IO Schedulers (VM performance)
 	# =============================================================================
 	try ./scripts/config --enable CONFIG_MQ_IOSCHED_KYBER || die "module do not exit CONFIG_MQ_IOSCHED_KYBER"
 	try ./scripts/config --enable CONFIG_IOSCHED_BFQ || die "module do not exit CONFIG_IOSCHED_BFQ"
 
 	# =============================================================================
-	# 33. Watchdog (VM stability)
+	# 32. Watchdog (VM stability)
 	# =============================================================================
 	try ./scripts/config --enable CONFIG_SOFT_WATCHDOG || die "module do not exit CONFIG_SOFT_WATCHDOG"
 
 	# =============================================================================
-	# 34. Security / Hardening (standard for modern kernels)
+	# 33. Security / Hardening (standard for modern kernels)
 	# =============================================================================
 	try ./scripts/config --enable CONFIG_MITIGATION_PAGE_TABLE_ISOLATION || die "module do not exit CONFIG_MITIGATION_PAGE_TABLE_ISOLATION"
 	try ./scripts/config --enable CONFIG_MITIGATION_RETPOLINE || die "module do not exit CONFIG_MITIGATION_RETPOLINE"
@@ -649,7 +643,7 @@ function kernel_script() {
 	try ./scripts/config --enable CONFIG_INIT_ON_FREE_DEFAULT_ON || die "module do not exit CONFIG_INIT_ON_FREE_DEFAULT_ON"
 
 	# =============================================================================
-	# 34b. SELinux (targeted policy) + Audit
+	# 33b. SELinux (targeted policy) + Audit
 	# =============================================================================
 	# The entire system is built with USE="selinux" (make.conf) and boots with
 	# SELINUXTYPE=targeted (main.sh). Without these options the kernel has NO
@@ -676,7 +670,7 @@ function kernel_script() {
 	try ./scripts/config --enable CONFIG_TMPFS_POSIX_ACL || die "module do not exit CONFIG_TMPFS_POSIX_ACL"
 
 	# =============================================================================
-	# 35. Slab allocator
+	# 34. Slab allocator
 	# =============================================================================
 	try ./scripts/config --enable CONFIG_SLUB || die "module do not exit CONFIG_SLUB"
 	try ./scripts/config --enable CONFIG_SLUB_CPU_PARTIAL || die "module do not exit CONFIG_SLUB_CPU_PARTIAL"

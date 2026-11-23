@@ -79,8 +79,8 @@ function main_install_gentoo_in_chroot() {
 
     echo "Emerging tools"
     try emerge --verbose app-admin/sysklogd app-shells/bash-completion dev-vcs/git \
-	net-misc/chrony net-misc/networkmanager sys-apps/mlocate sys-auth/seatd \
-	sys-block/io-scheduler-udev-rules sys-process/cronie
+	net-misc/chrony net-misc/dhcpcd net-misc/netifrc net-wireless/wpa_supplicant \
+    sys-apps/mlocate sys-auth/seatd sys-block/io-scheduler-udev-rules sys-process/cronie
 
     enable_service
 
@@ -93,15 +93,15 @@ function main_install_gentoo_in_chroot() {
 	try emerge --verbose app-editors/neovim gui-apps/foot gui-apps/grim \
 	gui-apps/slurp gui-apps/wl-clipboard gui-apps/wmenu gui-libs/wlroots \
 	media-fonts/jetbrains-mono media-sound/pavucontrol media-video/pipewire \
-	www-client/firefox
+	media-video/wireplumber www-client/firefox
 
 	# For more info goto : https://packages.gentoo.org/categories/sec-policy
 	echo "installing policy for selinux"
 	try emerge --verbose sec-policy/selinux-alsa sec-policy/selinux-chronyd \
-	sec-policy/selinux-dbus sec-policy/selinux-mozilla sec-policy/selinux-networkmanager \
-	sec-policy/selinux-openrc sec-policy/selinux-policykit sec-policy/selinux-qemu \
-	sec-policy/selinux-seatd sec-policy/selinux-sudo sec-policy/selinux-tor \
-	sec-policy/selinux-wayland
+	sec-policy/selinux-dbus sec-policy/selinux-dhcpcd sec-policy/selinux-mozilla \
+    sec-policy/selinux-openrc sec-policy/selinux-policykit sec-policy/selinux-qemu \
+    sec-policy/selinux-seatd sec-policy/selinux-sudo sec-policy/selinux-tor \
+    sec-policy/selinux-wayland
 
 	# --- SELINUX INITIALIZATION & RELABELING ---
     einfo "Configuring SELinux settings"
@@ -128,7 +128,7 @@ function configure_system() {
 	    || die "Could not generate locales"
 
     # Set hostname
-	einfo "Selecting hostname"
+    einfo "Selecting hostname"
 	sed -i "/hostname=/c\\hostname=\"$HOSTNAME\"" /etc/conf.d/hostname \
 		|| die "Could not sed replace in /etc/conf.d/hostname"
 
@@ -304,15 +304,11 @@ EOF
 
 function enable_service() {
     echo "Enable services"
-    try rc-service dhcpcd stop || die "rc-service dhcpcd stop failed"
 
-    try rc-update add NetworkManager default || die "rc-update add NetworkManager default failed"
     try rc-update add chronyd default || die "rc-update add chronyd default failed"
     try rc-update add cronie default || die "rc-update add cronie default failed"
     try rc-update add seatd default || die "rc-update add seatd default failed"
     try rc-update add hostname boot || die "rc-update add hostname boot"
     try rc-update add dbus default || die "rc-update add dbus default failed"
     try rc-update add keymaps boot || die "rc-update add keymaps boot failed"
-
-    try rc-service NetworkManager start || die "rc-service NetworkManager start failed"
 }

@@ -12,20 +12,52 @@ app-alternatives/yacc bison
 
 app-crypt/gnupg alternatives smartcard tofu
 
-app-shells/bash net 
+app-shells/bash net
 app-shells/bash-completion eselect
 
 # neovim uses luajit by default so we select it#
 app-editors/neovim lua_single_target_luajit
+
 dev-lua/luv lua_single_target_luajit -lua_single_target_lua5-4
 dev-lua/mpack lua_targets_luajit lua_single_target_luajit
 dev-lua/lpeg lua_targets_luajit lua_single_target_luajit
 dev-lua/lua-cjson internal-fpconv
 
+dev-vcs/git curl gpg iconv pcre perl rust safe-directory webdav
+
+dev-python/pypax xtapx
+
+dev-libs/nettle gmp
+
+gui-libs/wlroots drm libinput
+
+llvm-runtime/libclc spirv
+
+media-libs/freetype harfbuzz png
+media-libs/harfbuzz cairo glib truetype
+media-libs/libglvnd X
+media-libs/libepoxy X
+media-libs/libpulse glib
+media-libs/libvpx postproc
+media-libs/mesa llvm opengl X
+media-libs/libwebp jpeg png
+
 net-wireless/wpa_supplicant ap fils mbo mesh 
 net-misc/curl adns alt-svc ftp hsts http2 http3 httpsrr imap openssl pop3 psl quic smtp tftp websockets
-dev-vcs/git curl gpg iconv pcre perl rust safe-directory webdav
+net-libs/ngtcp2 openssl
+
+sec-policy/selinux-base-policy unconfined
 
 sys-auth/seatd builtin server
 
 sys-apps/systemd-utils tmpfiles
+sys-apps/elfix xtpax
+
+sys-fs/cryptsetup argon2 openssl
+
+sys-libs/libsepol static-libs
+
+www-client/firefox clang jumbo-build system-av1 system-harfbuzz system-icu system-jpeg system-libevent system-libvpx system-webp
+
+x11-base/xorg-server xorg
+x11-libs/cairo glib
