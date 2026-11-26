@@ -98,7 +98,7 @@ function main_install_gentoo_in_chroot() {
 	# For more info goto : https://packages.gentoo.org/categories/sec-policy
 	echo "installing policy for selinux"
 	try emerge --verbose sec-policy/selinux-alsa sec-policy/selinux-chronyd \
-	sec-policy/selinux-dbus sec-policy/selinux-dhcpcd sec-policy/selinux-mozilla \
+	sec-policy/selinux-dbus sec-policy/selinux-dhcp sec-policy/selinux-mozilla \
     sec-policy/selinux-openrc sec-policy/selinux-policykit sec-policy/selinux-qemu \
     sec-policy/selinux-seatd sec-policy/selinux-sudo sec-policy/selinux-tor \
     sec-policy/selinux-wayland
