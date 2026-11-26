@@ -26,7 +26,7 @@ dev-lua/lua-cjson internal-fpconv
 dev-vcs/git curl gpg iconv pcre perl rust safe-directory webdav
 
 dev-lang/python sqlite
-dev-python/pypax xtapx
+dev-python/pypax xtpax
 
 dev-libs/nettle gmp
 
@@ -51,9 +51,9 @@ sec-policy/selinux-base-policy unconfined
 
 sys-auth/seatd builtin server
 
-sys-apps/systemd-utils tmpfiles
-sys-apps/elfix xtpax
 sys-apps/coreutils hostname
+sys-apps/elfix xtpax
+sys-apps/systemd-utils tmpfiles
 
 sys-fs/cryptsetup argon2 openssl
 
