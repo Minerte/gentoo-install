@@ -25,13 +25,14 @@ dev-lua/lua-cjson internal-fpconv
 
 dev-vcs/git curl gpg iconv pcre perl rust safe-directory webdav
 
+dev-lang/python sqlite
 dev-python/pypax xtapx
 
 dev-libs/nettle gmp
 
 gui-libs/wlroots drm libinput
 
-llvm-runtime/libclc spirv
+llvm-runtimes/libclc spirv
 
 media-libs/freetype harfbuzz png
 media-libs/harfbuzz cairo glib truetype
@@ -52,6 +53,7 @@ sys-auth/seatd builtin server
 
 sys-apps/systemd-utils tmpfiles
 sys-apps/elfix xtpax
+sys-apps/coreutils hostname
 
 sys-fs/cryptsetup argon2 openssl
 
