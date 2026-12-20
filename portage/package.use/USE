@@ -10,7 +10,12 @@ app-alternatives/sh bash
 app-alternatives/tar gnu
 app-alternatives/yacc bison
 
+app-arch/zstd lzma
+
 app-crypt/gnupg alternatives smartcard tofu
+app-crypt/libsecret gcrypt introspection
+
+app-portage/portage-utils openmp qmanifest
 
 app-shells/bash net nls
 app-shells/bash-completion eselect
@@ -23,9 +28,14 @@ dev-lua/mpack lua_targets_luajit lua_single_target_luajit
 dev-lua/lpeg lua_targets_luajit lua_single_target_luajit
 dev-lua/lua-cjson internal-fpconv
 
+dev-cpp/eigen openmp
+dev-db/sqlite icu
+
 dev-vcs/git curl gpg iconv pcre perl rust safe-directory webdav
 
-dev-lang/python sqlite
+dev-lang/python ensurepip gdbm sqlite
+dev-lang/perl gdbm
+
 dev-python/pypax xtpax
 
 dev-libs/nettle gmp
@@ -43,27 +53,40 @@ media-libs/libepoxy X
 media-libs/libpulse glib
 media-libs/libvpx postproc
 media-libs/mesa llvm opengl X
-media-libs/libwebp jpeg png
+media-libs/libwebp gif jpeg opengl png
 
 net-wireless/wpa_supplicant ap fils mbo mesh 
+
 net-misc/curl adns alt-svc ftp hsts http2 http3 httpsrr imap openssl pop3 psl quic smtp tftp websockets
+net-misc/netifrc dhcp
+net-misc/openssh seccomp
+net-misc/rsync iconv xxhash
+net-misc/wget pcre psl
+
 net-libs/ngtcp2 openssl
 
 sec-policy/selinux-base-policy unconfined
 
 sys-auth/seatd builtin server
 
-sys-apps/coreutils hostname
+sys-apps/coreutils openssl
 sys-apps/elfix xtpax
+sys-apps/net-tools arp hostname ipv6
 sys-apps/openrc netifrc pam sysvinit unicode
 sys-apps/systemd-utils tmpfiles udev
 sys-apps/portage ipc native-extensions rsync-verify xattr
 
+sys-devel/gcc cet cxx default-stack-clash-protection default-znow fortran openmp pie sanitize ssp
+sys-devel/gcc-config cc-wrappers native-symlinks
+
 sys-fs/cryptsetup argon2 openssl
 
+sys-libs/gdbm berkdb
+sys-libs/glibc cet multiarch ssp stack-realign static-libs
+sys-libs/libxcrypt compat system
 sys-libs/libsepol static-libs
+sys-libs/ncurses cxx gpm stack-realign tinfo
 
-www-client/firefox clang jumbo-build system-av1 system-harfbuzz system-icu system-jpeg system-libevent system-libvpx system-webp
+www-client/firefox clang gmp-autoupdate jpegxl jumbo-build pulseaudio system-av1 system-harfbuzz system-icu system-jpeg system-libevent system-libvpx system-webp telemetry wayland
 
 x11-libs/cairo glib
-x11-libs/libxkbcommon wayland
