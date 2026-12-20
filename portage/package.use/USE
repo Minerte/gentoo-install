@@ -30,7 +30,9 @@ dev-python/pypax xtpax
 
 dev-libs/nettle gmp
 
-gui-libs/wlroots drm libinput
+gui-libs/wlroots drm libinput session
+
+gui-terms/foot grapheme-clustering
 
 llvm-runtimes/libclc spirv
 
