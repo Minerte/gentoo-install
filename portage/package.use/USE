@@ -12,7 +12,7 @@ app-alternatives/yacc bison
 
 app-crypt/gnupg alternatives smartcard tofu
 
-app-shells/bash net
+app-shells/bash net nls
 app-shells/bash-completion eselect
 
 # neovim uses luajit by default so we select it#
@@ -37,7 +37,7 @@ gui-terms/foot grapheme-clustering
 llvm-runtimes/libclc spirv
 
 media-libs/freetype harfbuzz png
-media-libs/harfbuzz cairo glib truetype
+media-libs/harfbuzz cairo glib graphite icu introspection truetype
 media-libs/libglvnd X
 media-libs/libepoxy X
 media-libs/libpulse glib
@@ -55,7 +55,9 @@ sys-auth/seatd builtin server
 
 sys-apps/coreutils hostname
 sys-apps/elfix xtpax
-sys-apps/systemd-utils tmpfiles
+sys-apps/openrc netifrc pam sysvinit unicode
+sys-apps/systemd-utils tmpfiles udev
+sys-apps/portage ipc native-extensions rsync-verify xattr
 
 sys-fs/cryptsetup argon2 openssl
 
@@ -63,5 +65,5 @@ sys-libs/libsepol static-libs
 
 www-client/firefox clang jumbo-build system-av1 system-harfbuzz system-icu system-jpeg system-libevent system-libvpx system-webp
 
-x11-base/xorg-server xorg
 x11-libs/cairo glib
+x11-libs/libxkbcommon wayland
