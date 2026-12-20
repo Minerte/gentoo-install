@@ -11,6 +11,7 @@ app-alternatives/tar gnu
 app-alternatives/yacc bison
 
 app-arch/zstd lzma
+app-arch/libarchive bzip2 iconv lzma
 
 app-crypt/gnupg alternatives smartcard tofu
 app-crypt/libsecret gcrypt introspection
@@ -18,6 +19,7 @@ app-crypt/libsecret gcrypt introspection
 app-editors/neovim lua_single_target_luajit
 
 app-portage/portage-utils openmp qmanifest
+app-portage/gemato gpg tools
 
 app-shells/bash net nls
 app-shells/bash-completion eselect
@@ -26,8 +28,12 @@ dev-cpp/eigen openmp
 dev-db/sqlite icu
 dev-lang/perl gdbm
 dev-lang/python ensurepip gdbm sqlite
+dev-lang/rust-bin clippy rustfmt
+dev-lang/swig pcre
 dev-libs/glib elf introspection mime
 dev-libs/gmp asm cpudetection cxx
+dev-libs/leancrypto asm
+dev-libs/libcrypt asm getentropy
 dev-libs/nettle asm gmp
 dev-libs/openssl asm quic
 dev-lua/lpeg lua_targets_luajit lua_single_target_luajit
@@ -68,19 +74,24 @@ sec-policy/selinux-base-policy unconfined
 
 sys-apps/coreutils openssl
 sys-apps/elfix xtpax
+sys-apps/file bzip2 seccomp
 sys-apps/net-tools arp hostname ipv6
-sys-apps/openrc netifrc pam sysvinit unicode
+sys-apps/openrc netifrc sysvinit unicode -pam
 sys-apps/portage ipc native-extensions rsync-verify xattr
 sys-apps/systemd-utils tmpfiles udev
-sys-apps/util-linux cramfs hardlink logger su suid
+sys-apps/util-linux cramfs hardlink logger pam su suid
 sys-auth/seatd builtin server
 sys-devel/binutils cet debuginfod plugins
-sys-devel/binutils-config native-symlinks
+sys-devel/binutils-config native-symlinks.
+sys-devel/gettext cxx openmp
 sys-devel/gcc cet cxx default-stack-clash-protection default-znow fortran openmp pie sanitize ssp
 sys-devel/gcc-config cc-wrappers native-symlinks
+sys-fs/btrfs-progs convert
+sys-fs/dosfstools iconv
 sys-fs/cryptsetup argon2 openssl
 sys-libs/gdbm berkdb
 sys-libs/glibc cet multiarch ssp stack-realign static-libs
+sys-libs/libcap pam
 sys-libs/libsepol static-libs
 sys-libs/libxcrypt compat system
 sys-libs/ncurses cxx gpm stack-realign tinfo
