@@ -15,76 +15,70 @@ app-arch/zstd lzma
 app-crypt/gnupg alternatives smartcard tofu
 app-crypt/libsecret gcrypt introspection
 
+app-editors/neovim lua_single_target_luajit
+
 app-portage/portage-utils openmp qmanifest
 
 app-shells/bash net nls
 app-shells/bash-completion eselect
 
-# neovim uses luajit by default so we select it#
-app-editors/neovim lua_single_target_luajit
-
-dev-lua/luv lua_single_target_luajit -lua_single_target_lua5-4
-dev-lua/mpack lua_targets_luajit lua_single_target_luajit
-dev-lua/lpeg lua_targets_luajit lua_single_target_luajit
-dev-lua/lua-cjson internal-fpconv
-
 dev-cpp/eigen openmp
 dev-db/sqlite icu
-
+dev-lang/perl gdbm
+dev-lang/python ensurepip gdbm sqlite
+dev-libs/glib elf introspection mime
+dev-libs/gmp asm cpudetection cxx
+dev-libs/nettle asm gmp
+dev-libs/openssl asm quic
+dev-lua/lpeg lua_targets_luajit lua_single_target_luajit
+dev-lua/luv lua_single_target_luajit -lua_single_target_lua5-4
+dev-lua/lua-cjson internal-fpconv
+dev-lua/mpack lua_targets_luajit lua_single_target_luajit
+dev-python/pillow avif jpeg lcms tiff truetype webp xcb
+dev-python/pypax xtpax
+dev-util/pkgconf native-symlinks
 dev-vcs/git curl gpg iconv pcre perl rust safe-directory webdav
 
-dev-lang/python ensurepip gdbm sqlite
-dev-lang/perl gdbm
-
-dev-python/pypax xtpax
-
-dev-libs/nettle gmp
-
 gui-libs/wlroots drm libinput session
-
 gui-terms/foot grapheme-clustering
 
 llvm-runtimes/libclc spirv
 
-media-libs/freetype harfbuzz png
+media-libs/freetype harfbuzz png svg
 media-libs/harfbuzz cairo glib graphite icu introspection truetype
-media-libs/libglvnd X
+media-libs/lcms jpeg tiff
 media-libs/libepoxy X
+media-libs/libglvnd X
 media-libs/libpulse glib
 media-libs/libvpx postproc
-media-libs/mesa llvm opengl X
 media-libs/libwebp gif jpeg opengl png
+media-libs/mesa llvm opengl X
+media-libs/tiff cxx jpeg opengl webp
 
-net-wireless/wpa_supplicant ap fils mbo mesh 
-
+net-libs/ngtcp2 openssl
 net-misc/curl adns alt-svc ftp hsts http2 http3 httpsrr imap openssl pop3 psl quic smtp tftp websockets
 net-misc/netifrc dhcp
 net-misc/openssh seccomp
 net-misc/rsync iconv xxhash
 net-misc/wget pcre psl
-
-net-libs/ngtcp2 openssl
+net-wireless/wpa_supplicant ap fils mbo mesh
 
 sec-policy/selinux-base-policy unconfined
-
-sys-auth/seatd builtin server
 
 sys-apps/coreutils openssl
 sys-apps/elfix xtpax
 sys-apps/net-tools arp hostname ipv6
 sys-apps/openrc netifrc pam sysvinit unicode
-sys-apps/systemd-utils tmpfiles udev
 sys-apps/portage ipc native-extensions rsync-verify xattr
-
+sys-apps/systemd-utils tmpfiles udev
+sys-auth/seatd builtin server
 sys-devel/gcc cet cxx default-stack-clash-protection default-znow fortran openmp pie sanitize ssp
 sys-devel/gcc-config cc-wrappers native-symlinks
-
 sys-fs/cryptsetup argon2 openssl
-
 sys-libs/gdbm berkdb
 sys-libs/glibc cet multiarch ssp stack-realign static-libs
-sys-libs/libxcrypt compat system
 sys-libs/libsepol static-libs
+sys-libs/libxcrypt compat system
 sys-libs/ncurses cxx gpm stack-realign tinfo
 
 www-client/firefox clang gmp-autoupdate jpegxl jumbo-build pulseaudio system-av1 system-harfbuzz system-icu system-jpeg system-libevent system-libvpx system-webp telemetry wayland
