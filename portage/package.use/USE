@@ -53,9 +53,11 @@ gui-libs/wlroots drm libinput session
 gui-terms/foot grapheme-clustering
 
 llvm-runtimes/clang-runtime compiler-rt openmp sanitize
+llvm-runtimes/compiler-rt-sanitizers asan cfi ctx-profile dfsan gwp-asan hwasan libfuzzer lsan memprof msan nsan orc profile rtsan safestack scudo tsan ubsan xray
 llvm-runtimes/libclc spirv
 
 media-libs/dav1d 8bit 10big asm
+media-libs/fcft harfbuzz
 media-libs/freetype harfbuzz png svg
 media-libs/harfbuzz cairo glib graphite icu introspection truetype
 media-libs/lcms jpeg tiff
