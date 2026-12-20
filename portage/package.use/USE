@@ -99,7 +99,7 @@ sys-libs/libxcrypt compat system
 sys-libs/ncurses cxx gpm stack-realign tinfo
 sys-process/procps kill
 
-www-client/firefox clang gmp-autoupdate jpegxl jumbo-build pulseaudio system-av1 system-harfbuzz system-icu system-jpeg system-libevent system-libvpx system-webp telemetry wayland
+www-client/firefox clang gmp-autoupdate jpegxl jumbo-build system-av1 system-harfbuzz system-icu system-jpeg system-libevent system-libvpx system-webp telemetry wayland
 
 virtual/pkgconfig native-symlinks
 
