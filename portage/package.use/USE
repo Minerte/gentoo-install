@@ -1,3 +1,5 @@
+app-admin/sudo securepath
+
 app-alternatives/awk gawk
 app-alternatives/bc gnu
 app-alternatives/bzip2 lbzip2
@@ -16,7 +18,7 @@ app-arch/libarchive bzip2 iconv lzma
 app-crypt/gnupg alternatives smartcard tofu
 app-crypt/libsecret gcrypt introspection
 
-app-editors/neovim lua_single_target_luajit
+app-editors/neovim nvimpager lua_single_target_luajit
 
 app-portage/portage-utils openmp qmanifest
 app-portage/gemato gpg tools
@@ -49,15 +51,17 @@ dev-vcs/git curl gpg iconv pcre perl rust safe-directory webdav
 gui-libs/wlroots drm libinput session
 gui-terms/foot grapheme-clustering
 
+llvm-runtimes/clang-runtime compiler-rt openmp sanitize
 llvm-runtimes/libclc spirv
 
+media-libs/dav1d 8bit 10big asm
 media-libs/freetype harfbuzz png svg
 media-libs/harfbuzz cairo glib graphite icu introspection truetype
 media-libs/lcms jpeg tiff
 media-libs/libepoxy X
 media-libs/libglvnd X
 media-libs/libpulse glib
-media-libs/libvpx postproc
+media-libs/libvpx highbitdepth postproc
 media-libs/libwebp gif jpeg opengl png
 media-libs/mesa llvm opengl X
 media-libs/tiff cxx jpeg opengl webp
@@ -67,6 +71,7 @@ media-video/pipewire pipewier-alsa sound-server
 net-libs/gnutls cxx openssl post-quantum tls-heartbeat
 net-libs/ngtcp2 openssl
 net-misc/curl adns alt-svc ftp hsts http2 http3 httpsrr imap openssl pop3 psl quic smtp tftp websockets
+net-misc/dhcp embedded ipv6
 net-misc/netifrc dhcp
 net-misc/openssh seccomp
 net-misc/rsync iconv xxhash
