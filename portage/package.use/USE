@@ -34,6 +34,7 @@ dev-libs/glib elf introspection mime
 dev-libs/gmp asm cpudetection cxx
 dev-libs/leancrypto asm
 dev-libs/libcrypt asm getentropy
+dev-libs/libevent clock-gettime
 dev-libs/nettle asm gmp
 dev-libs/openssl asm quic
 dev-lua/lpeg lua_targets_luajit lua_single_target_luajit
