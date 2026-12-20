@@ -32,6 +32,7 @@ dev-lang/perl gdbm
 dev-lang/python ensurepip gdbm sqlite
 dev-lang/rust-bin clippy rustfmt
 dev-lang/swig pcre
+dev-libs/elfutils debuginfod libarchive
 dev-libs/glib elf introspection mime
 dev-libs/gmp asm cpudetection cxx
 dev-libs/leancrypto asm
@@ -58,6 +59,7 @@ media-libs/dav1d 8bit 10big asm
 media-libs/freetype harfbuzz png svg
 media-libs/harfbuzz cairo glib graphite icu introspection truetype
 media-libs/lcms jpeg tiff
+media-libs/libavif dav1d
 media-libs/libepoxy X
 media-libs/libglvnd X
 media-libs/libpulse glib
@@ -109,6 +111,7 @@ www-client/firefox clang gmp-autoupdate jpegxl jumbo-build system-av1 system-har
 
 virtual/pkgconfig native-symlinks
 
+x11-base/xorg-server xorg
 x11-libs/cairo glib
 x11-libs/libxcb xkb
 x11-libs/pango introspection
