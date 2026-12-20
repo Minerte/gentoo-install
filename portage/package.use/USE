@@ -60,6 +60,8 @@ media-libs/libvpx postproc
 media-libs/libwebp gif jpeg opengl png
 media-libs/mesa llvm opengl X
 media-libs/tiff cxx jpeg opengl webp
+media-plugins/alsa-plugins
+media-video/pipewire pipewier-alsa sound-server
 
 net-libs/gnutls cxx openssl post-quantum tls-heartbeat
 net-libs/ngtcp2 openssl
