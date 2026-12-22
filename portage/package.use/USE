@@ -49,7 +49,7 @@ dev-python/pypax xtpax
 dev-util/pkgconf native-symlinks
 dev-vcs/git curl gpg iconv pcre perl rust safe-directory webdav
 
-gui-libs/wlroots drm libinput session
+gui-libs/wlroots drm libinput session X
 gui-terms/foot grapheme-clustering
 
 llvm-runtimes/clang-runtime compiler-rt openmp sanitize
