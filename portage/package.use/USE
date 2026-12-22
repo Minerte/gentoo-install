@@ -115,6 +115,7 @@ www-client/firefox clang gmp-autoupdate jumbo-build system-av1 system-harfbuzz s
 virtual/pkgconfig native-symlinks
 
 x11-base/xorg-server xorg
-x11-libs/cairo glib
+x11-libs/cairo glib X
+x11-libs/gtk+ X
 x11-libs/libxcb xkb
 x11-libs/pango introspection
