@@ -91,7 +91,7 @@ sys-apps/net-tools arp hostname ipv6
 sys-apps/openrc netifrc sysvinit unicode -pam
 sys-apps/portage ipc native-extensions rsync-verify xattr
 sys-apps/systemd-utils tmpfiles udev
-sys-apps/util-linux cramfs hardlink logger pam su suid
+sys-apps/util-linux cramfs hardlink logger su suid
 sys-auth/seatd builtin server
 sys-devel/binutils cet debuginfod plugins
 sys-devel/binutils-config native-symlinks.
