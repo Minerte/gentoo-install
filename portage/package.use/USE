@@ -26,6 +26,7 @@ app-portage/gemato gpg tools
 app-shells/bash net nls
 app-shells/bash-completion eselect
 
+dev-cpp/cairomm X
 dev-cpp/eigen openmp
 dev-db/sqlite icu
 dev-lang/perl gdbm
