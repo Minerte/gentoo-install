@@ -88,11 +88,7 @@ function main_install_gentoo_in_chroot() {
     try emerge --verbose dev-util/glslang dev-util/spirv-headers dev-util/spirv-tools \
 	dev-util/vulkan-headers dev-util/vulkan-tools dev-util/vulkan-utility-libraries \
 	media-libs/mesa media-libs/shaderc media-libs/vulkan-loader x11-drivers/xf86-video-nouveau
-
-    # =============================================================================
-    # CHANGE 1: foot moved from gui-apps to gui-terms. The old name makes
-    # this whole emerge fail, so none of the DWL packages get installed.
-    # =============================================================================
+	
 	echo "Installing for DWL"
 	try emerge --verbose app-editors/neovim gui-terms/foot gui-apps/grim \
 	gui-apps/slurp gui-apps/wl-clipboard gui-apps/wmenu gui-libs/wlroots \
@@ -113,12 +109,6 @@ function main_install_gentoo_in_chroot() {
 SELINUX=permissive
 SELINUXTYPE=targeted
 EOF
-
-    # =============================================================================
-    # CHANGE 2: set the password BEFORE relabeling
-    # passwd rewrites /etc/shadow; done after rlpkg it can be left without a
-    # label, which breaks login once SELinux is enforcing.
-    # =============================================================================
     echo "Set root password"
     try passwd
 
@@ -291,10 +281,6 @@ function generate_initramfs() {
 
     # Check for GPG keys in /efi (where fulldisk_encryption.sh actually puts them)
     [[ -f "/efi/cryptroot_key.luks.gpg" ]] || die "GPG root key not found at /efi/cryptroot_key.luks.gpg"
-
-    # =============================================================================
-    # CHANGE 5: the ugrd config needs the swap key too
-    # =============================================================================
     [[ -f "/efi/cryptswap_key.luks.gpg" ]] || die "GPG swap key not found at /efi/cryptswap_key.luks.gpg"
 
     local config_file="/etc/ugrd/config.toml"
@@ -338,9 +324,6 @@ function enable_service() {
 
     try rc-update add chronyd default || die "rc-update add chronyd default failed"
     try rc-update add cronie default || die "rc-update add cronie default failed"
-    # =============================================================================
-    # CHANGE 6: sysklogd was installed but never enabled
-    # =============================================================================
     try rc-update add sysklogd default || die "rc-update add sysklogd default failed"
     try rc-update add seatd default || die "rc-update add seatd default failed"
     try rc-update add hostname boot || die "rc-update add hostname boot"
