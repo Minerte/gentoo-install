@@ -89,8 +89,12 @@ function main_install_gentoo_in_chroot() {
 	dev-util/vulkan-headers dev-util/vulkan-tools dev-util/vulkan-utility-libraries \
 	media-libs/mesa media-libs/shaderc media-libs/vulkan-loader x11-drivers/xf86-video-nouveau
 
+    # =============================================================================
+    # CHANGE 1: foot moved from gui-apps to gui-terms. The old name makes
+    # this whole emerge fail, so none of the DWL packages get installed.
+    # =============================================================================
 	echo "Installing for DWL"
-	try emerge --verbose app-editors/neovim gui-apps/foot gui-apps/grim \
+	try emerge --verbose app-editors/neovim gui-terms/foot gui-apps/grim \
 	gui-apps/slurp gui-apps/wl-clipboard gui-apps/wmenu gui-libs/wlroots \
 	media-fonts/jetbrains-mono media-sound/pavucontrol media-video/pipewire \
 	media-video/wireplumber www-client/firefox
@@ -110,13 +114,19 @@ SELINUX=permissive
 SELINUXTYPE=targeted
 EOF
 
+    # =============================================================================
+    # CHANGE 2: set the password BEFORE relabeling
+    # passwd rewrites /etc/shadow; done after rlpkg it can be left without a
+    # label, which breaks login once SELinux is enforcing.
+    # =============================================================================
+    echo "Set root password"
+    try passwd
+
 	sleep 5
     einfo "Relabeling filesystem contexts for SELinux"
     try rlpkg -a -r
 	sleep 5
 
-    echo "Set root password"
-    try passwd
     einfo "script completed"
 }
 
@@ -177,6 +187,13 @@ function install_kernel() {
     echo "defconfig dubug message only"
     sleep 5
 
+    # =============================================================================
+    # CHANGE 3: iGPU passthrough switch for kernel-new.sh
+    # "no": the host keeps the iGPU, so monitors on the board's USB4 ports work.
+    # Set IGPU_PASSTHROUGH=yes (here or in gentoo.conf) only after the monitors
+    # are on the RTX 3090's own outputs, then rebuild the kernel.
+    # =============================================================================
+    local IGPU_PASSTHROUGH="${IGPU_PASSTHROUGH:-no}"
     kernel_script
 
     sleep 5
@@ -210,39 +227,48 @@ function install_postinst_hook() {
     echo "Installing kernel (triggers installkernel hooks -> ugrd -> uefi-mkconfig)"
     einfo "Deploying kernel postinst hook for USB fallback and initramfs"
     mkdir -p /etc/kernel/postinst.d
+    # =============================================================================
+    # CHANGE 4: safer fallback hook
+    # Refuses to run if /efi is not mounted, builds both new files before
+    # touching the old ones, and keeps the previous pair as *.old. To roll back,
+    # plug the ESP into any machine and rename both .old files over the live ones.
+    # =============================================================================
     cat > /etc/kernel/postinst.d/99-usb-fallback << 'EOF'
 #!/bin/bash
-# Automatically update the UEFI removable-media fallback bootloader
-# and regenerate initramfs whenever installkernel updates the system kernel.
+# Update the UEFI removable-media fallback kernel and its ugrd initramfs.
 
 KVER="$1"
 KERNEL_IMAGE="$2"
 
-BOOTX64="/efi/EFI/BOOT/BOOTX64.EFI"
-INITRAMFS_PATH="/efi/EFI/BOOT/ugrd.cpio"
+ESP="/efi"
+BOOTX64="${ESP}/EFI/BOOT/BOOTX64.EFI"
+INITRAMFS="${ESP}/EFI/BOOT/ugrd.cpio"
 
-if [[ -z "$KERNEL_IMAGE" || ! -f "$KERNEL_IMAGE" ]]; then
-    echo "Warning: kernel image not found for ${KVER}" >&2
-    exit 1
+fail() { echo "ERROR: $*" >&2; exit 1; }
+
+[[ -n "$KERNEL_IMAGE" && -f "$KERNEL_IMAGE" ]] || fail "kernel image not found for ${KVER}"
+mountpoint -q "$ESP" || fail "${ESP} is not mounted, nothing changed"
+command -v ugrd >/dev/null 2>&1 || fail "ugrd not found, nothing changed"
+mkdir -p "${BOOTX64%/*}" || fail "cannot create ${BOOTX64%/*}"
+
+trap 'rm -f "${BOOTX64}.new" "${INITRAMFS}.new"' EXIT
+rm -f "${BOOTX64}.new" "${INITRAMFS}.new"
+
+# 1. Build both new files
+ugrd --kver "$KVER" "${INITRAMFS}.new" || fail "initramfs build failed, nothing changed"
+cp -f "$KERNEL_IMAGE" "${BOOTX64}.new" || fail "cannot copy kernel (ESP full?)"
+
+# 2. Keep the current pair
+if [[ -f "$BOOTX64" && -f "$INITRAMFS" ]]; then
+    cp -f "$BOOTX64" "${BOOTX64}.old" && cp -f "$INITRAMFS" "${INITRAMFS}.old" \
+        || fail "cannot back up current boot files (ESP full?)"
 fi
 
-# Update the kernel image
-mkdir -p "$(dirname "$BOOTX64")"
-cp -f "$KERNEL_IMAGE" "$BOOTX64"
-echo "USB fallback kernel updated: $BOOTX64 (${KVER})"
-
-# Regenerate initramfs for this kernel
-if command -v ugrd >/dev/null 2>&1; then
-    echo "Regenerating initramfs for kernel ${KVER}"
-    if ugrd --kver "${KVER}" "${INITRAMFS_PATH}"; then
-        echo "Initramfs updated: ${INITRAMFS_PATH} (${KVER})"
-    else
-        echo "ERROR: Failed to regenerate initramfs for ${KVER}" >&2
-        exit 1
-    fi
-else
-    echo "WARNING: ugrd command not found, initramfs not regenerated" >&2
-fi
+# 3. Swap in the new pair
+mv -f "${INITRAMFS}.new" "$INITRAMFS" && mv -f "${BOOTX64}.new" "$BOOTX64" \
+    || fail "could not install new boot files, restore the .old pair"
+sync
+echo "USB fallback updated (${KVER})"
 EOF
     chmod +x /etc/kernel/postinst.d/99-usb-fallback
     einfo "Postinst hook installed at /etc/kernel/postinst.d/99-usb-fallback"
@@ -265,6 +291,11 @@ function generate_initramfs() {
 
     # Check for GPG keys in /efi (where fulldisk_encryption.sh actually puts them)
     [[ -f "/efi/cryptroot_key.luks.gpg" ]] || die "GPG root key not found at /efi/cryptroot_key.luks.gpg"
+
+    # =============================================================================
+    # CHANGE 5: the ugrd config needs the swap key too
+    # =============================================================================
+    [[ -f "/efi/cryptswap_key.luks.gpg" ]] || die "GPG swap key not found at /efi/cryptswap_key.luks.gpg"
 
     local config_file="/etc/ugrd/config.toml"
     mkdir -p "$(dirname "$config_file")"
@@ -307,6 +338,10 @@ function enable_service() {
 
     try rc-update add chronyd default || die "rc-update add chronyd default failed"
     try rc-update add cronie default || die "rc-update add cronie default failed"
+    # =============================================================================
+    # CHANGE 6: sysklogd was installed but never enabled
+    # =============================================================================
+    try rc-update add sysklogd default || die "rc-update add sysklogd default failed"
     try rc-update add seatd default || die "rc-update add seatd default failed"
     try rc-update add hostname boot || die "rc-update add hostname boot"
     try rc-update add dbus default || die "rc-update add dbus default failed"
