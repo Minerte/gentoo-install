@@ -1,4 +1,4 @@
-app-admin/sudo securepath
+app-admin/sudo secure-path
 
 app-alternatives/awk gawk
 app-alternatives/bc gnu
@@ -37,15 +37,15 @@ dev-libs/elfutils debuginfod libarchive
 dev-libs/glib elf introspection mime
 dev-libs/gmp asm cpudetection cxx
 dev-libs/leancrypto asm
-dev-libs/libcrypt asm getentropy
+dev-libs/libgcrypt asm getentropy
 dev-libs/libevent clock-gettime
 dev-libs/nettle asm gmp
 dev-libs/openssl asm quic
-dev-lua/lpeg lua_targets_luajit lua_single_target_luajit
+dev-lua/lpeg lua_targets_luajit
 dev-lua/luv lua_single_target_luajit -lua_single_target_lua5-4
 dev-lua/lua-cjson internal-fpconv
-dev-lua/mpack lua_targets_luajit lua_single_target_luajit
-dev-python/pillow avif jpeg lcms tiff truetype webp xcb
+dev-lua/mpack lua_targets_luajit
+dev-python/pillow avif jpeg lcms tiff webp xcb
 dev-python/pypax xtpax
 dev-util/pkgconf native-symlinks
 dev-vcs/git curl gpg iconv pcre perl rust safe-directory webdav
@@ -57,9 +57,9 @@ llvm-runtimes/clang-runtime compiler-rt openmp sanitize
 llvm-runtimes/compiler-rt-sanitizers asan cfi ctx-profile dfsan gwp-asan hwasan libfuzzer lsan memprof msan nsan orc profile rtsan safestack scudo tsan ubsan xray
 llvm-runtimes/libclc spirv
 
-media-libs/dav1d 8bit 10big asm
+media-libs/dav1d 8bit 10bit asm
 media-libs/fcft harfbuzz
-media-libs/freetype harfbuzz png svg
+media-libs/freetype harfbuzz png
 media-libs/harfbuzz cairo glib graphite icu introspection truetype
 media-libs/lcms jpeg tiff
 media-libs/libavif dav1d
@@ -69,6 +69,7 @@ media-libs/libpulse glib
 media-libs/libvpx highbitdepth postproc
 media-libs/libwebp gif jpeg opengl png
 media-libs/mesa llvm opengl X
+media-libs/vulkan-loader X
 media-libs/tiff cxx jpeg opengl webp
 media-plugins/alsa-plugins
 media-video/pipewire pipewire-alsa sound-server
@@ -76,7 +77,7 @@ media-video/pipewire pipewire-alsa sound-server
 net-libs/gnutls cxx openssl post-quantum tls-heartbeat
 net-libs/ngtcp2 openssl
 net-misc/curl adns alt-svc ftp hsts http2 http3 httpsrr imap openssl pop3 psl quic smtp tftp websockets
-net-misc/dhcp embedded ipv6
+net-misc/dhcp ipv6
 net-misc/netifrc dhcp
 net-misc/openssh seccomp
 net-misc/rsync iconv xxhash
@@ -92,10 +93,11 @@ sys-apps/net-tools arp hostname ipv6
 sys-apps/openrc netifrc sysvinit unicode -pam
 sys-apps/portage ipc native-extensions rsync-verify xattr
 sys-apps/systemd-utils tmpfiles udev
-sys-apps/util-linux cramfs hardlink logger su suid
+sys-apps/shadow su
+sys-apps/util-linux cramfs hardlink logger suid
 sys-auth/seatd builtin server
 sys-devel/binutils cet debuginfod plugins
-sys-devel/binutils-config native-symlinks.
+sys-devel/binutils-config native-symlinks
 sys-devel/gettext cxx openmp
 sys-devel/gcc cet cxx default-stack-clash-protection default-znow fortran openmp pie sanitize ssp
 sys-devel/gcc-config cc-wrappers native-symlinks
@@ -108,7 +110,7 @@ sys-libs/glibc cet multiarch ssp stack-realign static-libs
 sys-libs/libcap pam
 sys-libs/libsepol static-libs
 sys-libs/libxcrypt compat system
-sys-libs/ncurses cxx gpm stack-realign tinfo
+sys-libs/ncurses cxx stack-realign tinfo
 sys-process/procps kill
 
 www-client/firefox clang gmp-autoupdate jumbo-build system-av1 system-harfbuzz system-icu system-jpeg system-libevent system-libvpx system-pipewire system-webp telemetry X
