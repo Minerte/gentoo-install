@@ -177,12 +177,6 @@ function install_kernel() {
     echo "defconfig dubug message only"
     sleep 5
 
-    # =============================================================================
-    # CHANGE 3: iGPU passthrough switch for kernel-new.sh
-    # "no": the host keeps the iGPU, so monitors on the board's USB4 ports work.
-    # Set IGPU_PASSTHROUGH=yes (here or in gentoo.conf) only after the monitors
-    # are on the RTX 3090's own outputs, then rebuild the kernel.
-    # =============================================================================
     local IGPU_PASSTHROUGH="${IGPU_PASSTHROUGH:-no}"
     kernel_script
 
@@ -217,12 +211,6 @@ function install_postinst_hook() {
     echo "Installing kernel (triggers installkernel hooks -> ugrd -> uefi-mkconfig)"
     einfo "Deploying kernel postinst hook for USB fallback and initramfs"
     mkdir -p /etc/kernel/postinst.d
-    # =============================================================================
-    # CHANGE 4: safer fallback hook
-    # Refuses to run if /efi is not mounted, builds both new files before
-    # touching the old ones, and keeps the previous pair as *.old. To roll back,
-    # plug the ESP into any machine and rename both .old files over the live ones.
-    # =============================================================================
     cat > /etc/kernel/postinst.d/99-usb-fallback << 'EOF'
 #!/bin/bash
 # Update the UEFI removable-media fallback kernel and its ugrd initramfs.
@@ -294,6 +282,13 @@ modules = [
     "ugrd.crypto.gpg",
     "ugrd.fs.resume",
     "ugrd.kmod.usb"
+]
+
+# RTX 3090 firmware
+dependencies = [
+    "/lib/firmware/nvidia/ga102/gsp/booter_load-535.113.01.bin",
+    "/lib/firmware/nvidia/ga102/gsp/booter_unload-535.113.01.bin",
+    "/lib/firmware/nvidia/ga102/gsp/bootloader-535.113.01.bin",
 ]
 
 auto_mounts = ['/efi']
