@@ -1,9 +1,6 @@
 # shellcheck shell=bash
 # =============================================================================
-# kernel-new.sh - non-interactive kernel config for gentoo-sources 6.18.*
-#
-# Drop-in replacement for kernel.sh: source it, then call kernel_script from
-# /usr/src/linux inside the chroot. Needs einfo, die and try from the installer.
+# kernel.sh - non-interactive kernel config for gentoo-sources 6.18.*
 #
 #   ASUS ROG Crosshair X670E Gene, Ryzen 9 9950X, 96GB, RTX 3090 (nouveau/nvk)
 #   LUKS + Btrfs, unlocked by ugrd with a GPG keyfile
