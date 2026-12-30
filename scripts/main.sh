@@ -177,7 +177,7 @@ function install_kernel() {
     echo "defconfig dubug message only"
     sleep 5
 
-    local IGPU_PASSTHROUGH="${IGPU_PASSTHROUGH:-no}"
+    local IGPU_PASSTHROUGH="${IGPU_PASSTHROUGH:-yes}"
     kernel_script
 
     sleep 5
