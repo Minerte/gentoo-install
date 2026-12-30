@@ -118,7 +118,7 @@ function kernel_script() {
 	# Wireless is modular so regulatory.db and firmware load after root is
 	# mounted. MT7921E is kept only as a spare; drop it once lspci confirms
 	# the AX210.
-	_y NET INET IPV6 PACKET UNIX NETDEVICES ETHERNET NET_VENDOR_INTEL
+	_y NET INET IPV6 PACKET UNIX NETDEVICES ETHERNET ETHTOOL_NETLINK NET_VENDOR_INTEL
 	_y WIRELESS WLAN WLAN_VENDOR_INTEL WLAN_VENDOR_MEDIATEK
 	_m IGC CFG80211 MAC80211 IWLWIFI IWLMVM MT7921E RFKILL BT BT_HCIBTUSB
 
