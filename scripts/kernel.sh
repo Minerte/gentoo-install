@@ -85,7 +85,8 @@ function kernel_script() {
 	_boot VT TTY UNIX98_PTYS FB_EFI FRAMEBUFFER_CONSOLE
 	_y VT_HW_CONSOLE_BINDING FB DRM DRM_FBDEV_EMULATION DRM_SIMPLEDRM
 	_y FRAMEBUFFER_CONSOLE_DETECT_PRIMARY
-	_mod DRM_NOUVEAU DRM_AMDGPU
+	_y DRM_NOUVEAU 
+	_mod DRM_AMDGPU
 	_m DRM_VIRTIO_GPU
 
 	# ---- CPU and board ------------------------------------------------------
